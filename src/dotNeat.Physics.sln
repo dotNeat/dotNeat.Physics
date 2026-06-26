@@ -2,15 +2,13 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 16
 VisualStudioVersion = 16.0.29806.167
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "dotNeat.Physics.Measurements", "dotNeat.Physics.Measurements\dotNeat.Physics.Measurements.csproj", "{4328A69F-FF8D-44B0-8895-ECB6930ADA70}"
-EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UnitTest.Physics.Measurements", "UnitTest.Physics.Measurements\UnitTest.Physics.Measurements.csproj", "{7F10F61F-F06C-49E7-9B74-8B4F57F70E68}"
-EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SolutionCommon", "SolutionCommon", "{DA31320D-0436-440E-81EC-31693CEA4FF9}"
 	ProjectSection(SolutionItems) = preProject
 		dotNeat-logo.png = dotNeat-logo.png
 		SdkCommon.csproj = SdkCommon.csproj
 	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "dotNeat.Physics.Measurements", "dotNeat.Physics.Measurements\dotNeat.Physics.Measurements.csproj", "{464F48C9-E22D-4AD6-8F2F-1C74658D4A4A}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -18,14 +16,10 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{4328A69F-FF8D-44B0-8895-ECB6930ADA70}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{4328A69F-FF8D-44B0-8895-ECB6930ADA70}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{4328A69F-FF8D-44B0-8895-ECB6930ADA70}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{4328A69F-FF8D-44B0-8895-ECB6930ADA70}.Release|Any CPU.Build.0 = Release|Any CPU
-		{7F10F61F-F06C-49E7-9B74-8B4F57F70E68}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{7F10F61F-F06C-49E7-9B74-8B4F57F70E68}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{7F10F61F-F06C-49E7-9B74-8B4F57F70E68}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{7F10F61F-F06C-49E7-9B74-8B4F57F70E68}.Release|Any CPU.Build.0 = Release|Any CPU
+		{464F48C9-E22D-4AD6-8F2F-1C74658D4A4A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{464F48C9-E22D-4AD6-8F2F-1C74658D4A4A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{464F48C9-E22D-4AD6-8F2F-1C74658D4A4A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{464F48C9-E22D-4AD6-8F2F-1C74658D4A4A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
