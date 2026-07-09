@@ -165,7 +165,7 @@ namespace dotNeat.Physics.Measurements
             return CreateLinear(composedName, composedSymbol, composedDim, factor, 0.0);
         }
 
-        internal static Unit ComposeDivideInternal(IUnit a, IUnit b, string name = null, string symbol = null)
+        internal static Unit ComposeDivideInternal(IUnit a, IUnit b, string? name = null, string? symbol = null)
         {
             if (a == null) throw new ArgumentNullException(nameof(a));
             if (b == null) throw new ArgumentNullException(nameof(b));
@@ -192,16 +192,16 @@ namespace dotNeat.Physics.Measurements
             return CreateLinear(composedName, composedSymbol, composedDim, factor, 0.0);
         }
 
-        private static string SimplifySymbolsForCompose(IEnumerable<string> numerators, IEnumerable<string> denominators)
+        private static string SimplifySymbolsForCompose(IEnumerable<string> numerators, IEnumerable<string>? denominators)
         {
             var exps = new Dictionary<string, int>(StringComparer.Ordinal);
-            void add(IEnumerable<string> seq, int delta)
+            void add(IEnumerable<string>? seq, int delta)
             {
                 if (seq == null) return;
                 foreach (var s in seq)
                 {
                     var key = s ?? string.Empty;
-                    if (!exps.TryGetValue(key, out var cur)) cur = 0;
+                    var cur = exps.GetValueOrDefault(key, 0);
                     exps[key] = cur + delta;
                 }
             }

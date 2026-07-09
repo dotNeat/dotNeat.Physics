@@ -20,8 +20,8 @@ namespace dotNeat.Physics.Measurements
         public static UnitRegistry Default { get; } = new UnitRegistry();
 
         // Events
-        public event EventHandler<AliasChangedEventArgs> AliasAdded;
-        public event EventHandler<AliasChangedEventArgs> AliasRemoved;
+        public event EventHandler<AliasChangedEventArgs>? AliasAdded;
+        public event EventHandler<AliasChangedEventArgs>? AliasRemoved;
 
         public sealed class AliasChangedEventArgs : EventArgs
         {
@@ -30,11 +30,11 @@ namespace dotNeat.Physics.Measurements
             /// <summary> Current alias list snapshot for the affected unit (after the change). </summary>
             public IReadOnlyList<string> Aliases { get; }
 
-            public AliasChangedEventArgs(IUnit unit, string alias, IReadOnlyList<string> aliases)
+            public AliasChangedEventArgs(IUnit unit, string alias, IReadOnlyList<string>? aliases)
             {
                 Unit = unit;
                 Alias = alias;
-                Aliases = aliases;
+                Aliases = aliases ?? Array.Empty<string>();
             }
         }
 
@@ -105,12 +105,12 @@ namespace dotNeat.Physics.Measurements
             foreach (var ev in addedEvents) AliasAdded?.Invoke(this, ev);
         }
 
-        public bool TryGetBySymbol(string symbol, out IUnit unit)
+        public bool TryGetBySymbol(string? symbol, out IUnit? unit)
         {
             if (symbol == null) { unit = null; return false; }
             lock (_lock) return _bySymbol.TryGetValue(symbol, out unit);
         }
-        public bool TryGetByName(string name, out IUnit unit)
+        public bool TryGetByName(string? name, out IUnit? unit)
         {
             if (name == null) { unit = null; return false; }
             lock (_lock) return _byName.TryGetValue(name, out unit);
@@ -131,7 +131,7 @@ namespace dotNeat.Physics.Measurements
             if (string.IsNullOrWhiteSpace(alias)) throw new ArgumentNullException(nameof(alias));
 
             bool actuallyAdded = false;
-            IReadOnlyList<string> aliasesAfter = null;
+            IReadOnlyList<string>? aliasesAfter = null;
 
             lock (_lock)
             {
@@ -176,7 +176,7 @@ namespace dotNeat.Physics.Measurements
             if (string.IsNullOrWhiteSpace(alias)) throw new ArgumentNullException(nameof(alias));
 
             bool actuallyRemoved = false;
-            IReadOnlyList<string> aliasesAfter = null;
+            IReadOnlyList<string>? aliasesAfter = null;
 
             lock (_lock)
             {
@@ -221,7 +221,7 @@ namespace dotNeat.Physics.Measurements
             return false;
         }
 
-        public bool TryListAliases(string symbol, out IReadOnlyList<string> aliases)
+        public bool TryListAliases(string symbol, out IReadOnlyList<string>? aliases)
         {
             aliases = null;
             if (string.IsNullOrWhiteSpace(symbol)) return false;
@@ -234,7 +234,7 @@ namespace dotNeat.Physics.Measurements
             }
         }
 
-        public IReadOnlyList<string> ListAliases(IUnit unit)
+        public IReadOnlyList<string>? ListAliases(IUnit unit)
         {
             if (unit == null) throw new ArgumentNullException(nameof(unit));
             lock (_lock)
@@ -245,7 +245,7 @@ namespace dotNeat.Physics.Measurements
             }
         }
 
-        public IUnit ComposeAndRegisterMultiply(IUnit a, IUnit b, string name = null, string symbol = null)
+        public IUnit ComposeAndRegisterMultiply(IUnit a, IUnit b, string? name = null, string? symbol = null)
         {
             var key = (a, b, '*');
             lock (_lock)
@@ -264,7 +264,7 @@ namespace dotNeat.Physics.Measurements
             return composed;
         }
 
-        public IUnit ComposeAndRegisterDivide(IUnit a, IUnit b, string name = null, string symbol = null)
+        public IUnit ComposeAndRegisterDivide(IUnit a, IUnit b, string? name = null, string? symbol = null)
         {
             var key = (a, b, '/');
             lock (_lock)
@@ -304,7 +304,7 @@ namespace dotNeat.Physics.Measurements
             return delta;
         }
 
-        public bool TryGetDelta(IUnit unit, out IUnit delta)
+        public bool TryGetDelta(IUnit? unit, out IUnit? delta)
         {
             delta = null;
             if (unit == null) return false;
