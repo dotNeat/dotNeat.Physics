@@ -10,6 +10,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SolutionCommon", "SolutionC
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "dotNeat.Physics.Measurements", "dotNeat.Physics.Measurements\dotNeat.Physics.Measurements.csproj", "{464F48C9-E22D-4AD6-8F2F-1C74658D4A4A}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tests.Physics.Measurements", "Tests.Physics.Measurements\Tests.Physics.Measurements.csproj", "{D512A96B-7F2D-41BB-A59C-19E658795236}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "UnitTests", "UnitTests", "{96E64CE7-78E2-4200-B60B-E312DF763886}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -20,6 +24,10 @@ Global
 		{464F48C9-E22D-4AD6-8F2F-1C74658D4A4A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{464F48C9-E22D-4AD6-8F2F-1C74658D4A4A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{464F48C9-E22D-4AD6-8F2F-1C74658D4A4A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D512A96B-7F2D-41BB-A59C-19E658795236}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D512A96B-7F2D-41BB-A59C-19E658795236}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D512A96B-7F2D-41BB-A59C-19E658795236}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D512A96B-7F2D-41BB-A59C-19E658795236}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -45,5 +53,8 @@ Global
 		$7.LastFilePostfix = "@:\n  "
 		$7.IncludeDirectoryPaths = True
 		$7.LineAlign = 0
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{D512A96B-7F2D-41BB-A59C-19E658795236} = {96E64CE7-78E2-4200-B60B-E312DF763886}
 	EndGlobalSection
 EndGlobal

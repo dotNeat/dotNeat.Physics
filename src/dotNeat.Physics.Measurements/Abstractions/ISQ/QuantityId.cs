@@ -18,7 +18,7 @@ public enum QuantityId
     Acceleration,
     Action,
     AmountOfSubstance,
-    Angle,
+    //Angle,
     AngularAcceleration,
     AngularMomentum,
     AngularVelocity,
@@ -35,7 +35,7 @@ public enum QuantityId
     Density, // or VolumeDensity
     Displacement,
     DoseEquivalent,
-    DynamicViscosity,
+    //DynamicViscosity,
     
     ElectricCharge,
     ElectricChargeDensity,
@@ -104,7 +104,7 @@ public enum QuantityId
     PotentialEnergy,
     Power,
     Pressure,
-    PressureGradiant,
+    PressureGradient,
     
     Radioactivity,
     RadiationDose,
@@ -121,12 +121,13 @@ public enum QuantityId
     SpecificVolume,
     Speed,
     Spin,
+    SpringConstant,
     Strain,
     Stress,
     SurfaceTension,
     
     Temperature,
-    TemperatureGradiant,
+    TemperatureGradient,
     Time,
     ThermalConductance,
     ThermalConductivity,
@@ -139,13 +140,11 @@ public enum QuantityId
     Volume,
     VolumetricFlowRate,
     
-    WaveLength,
+    Wavelength,
     WaveNumber,
     WaveVector,
     Weight,
     Work,
     
     YoungsModulus,
-    
-    SpringConstant,
 }

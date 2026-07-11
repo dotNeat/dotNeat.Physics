@@ -1,15 +1,19 @@
-using dotNeat.Physics.Measurements;
+using System.Diagnostics.CodeAnalysis;
 
+namespace dotNeat.Physics.Measurements;
+
+// ReSharper disable once UnusedType.Global
 class Program
 {
+    [SuppressMessage("ReSharper", "UnusedMember.Local")]
     static void Main()
     {
         var registry = UnitRegistry.Default;
 
-        registry.AliasAdded += (s, e) =>
+        registry.AliasAdded += (_, e) =>
             Console.WriteLine($"AliasAdded: '{e.Alias}' for unit '{e.Unit.Name}' - current aliases: {string.Join(", ", e.Aliases)}");
 
-        registry.AliasRemoved += (s, e) =>
+        registry.AliasRemoved += (_, e) =>
             Console.WriteLine($"AliasRemoved: '{e.Alias}' for unit '{e.Unit.Name}' - current aliases: {string.Join(", ", e.Aliases)}");
 
         var celsius = Unit.CreateLinear("celsius", new[] { "°C", "degC" }, Dimension.Temperature, factorToBase: 1.0, offsetToBase: 273.15);
