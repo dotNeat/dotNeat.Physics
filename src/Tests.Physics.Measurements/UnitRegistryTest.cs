@@ -206,4 +206,6 @@ public class UnitRegistryTest
             registry.SetCanonicalSymbol(unit, "unknown")
         );
     }
+
+    
 }

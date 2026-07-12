@@ -14,6 +14,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tests.Physics.Measurements"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "UnitTests", "UnitTests", "{96E64CE7-78E2-4200-B60B-E312DF763886}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "dotNeat.Physics.Measurements.Demo", "dotNeat.Physics.Measurements.Demo\dotNeat.Physics.Measurements.Demo.csproj", "{3A467EA5-113A-46A2-9EDE-040956AAD0B8}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -28,6 +30,10 @@ Global
 		{D512A96B-7F2D-41BB-A59C-19E658795236}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D512A96B-7F2D-41BB-A59C-19E658795236}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D512A96B-7F2D-41BB-A59C-19E658795236}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3A467EA5-113A-46A2-9EDE-040956AAD0B8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3A467EA5-113A-46A2-9EDE-040956AAD0B8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3A467EA5-113A-46A2-9EDE-040956AAD0B8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3A467EA5-113A-46A2-9EDE-040956AAD0B8}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
