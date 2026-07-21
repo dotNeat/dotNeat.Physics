@@ -10,6 +10,17 @@ namespace dotNeat.Physics.Measurements;
 public sealed class Dimension
     : IEquatable<Dimension>
 {
+    public enum BaseDimension
+    {
+        Length = 0,
+        Mass,
+        Time,
+        Temperature,
+        ElectricCurrent,
+        AmountOfSubstance,
+        LuminousIntensity,
+    }
+    
     private static readonly string[] BaseNames =
     [
         "L", // Length
@@ -44,6 +55,26 @@ public sealed class Dimension
                 , nameof(exponents)
                 );
         _exponents = (int[])exponents.Clone();
+    }
+
+    /// <summary>
+    /// Returns the symbolic representation of the specified base dimension using the SI notation.
+    /// </summary>
+    /// <param name="baseDimension">The base dimension whose symbol is to be retrieved.</param>
+    /// <returns>A string representing the symbol for the specified base dimension.</returns>
+    public static string GetSymbol(BaseDimension baseDimension)
+    {
+        return BaseNames[(int)baseDimension];
+    }
+
+    /// <summary>
+    /// Retrieves the exponent of the specified base dimension within the dimensionality vector.
+    /// </summary>
+    /// <param name="baseDimension">The base dimension whose exponent is to be retrieved. For example, Length or Time.</param>
+    /// <returns>The integer value representing the exponent of the specified base dimension.</returns>
+    public int GetExponent(BaseDimension baseDimension)
+    {
+        return _exponents[(int)baseDimension];
     }
 
     /// <summary>

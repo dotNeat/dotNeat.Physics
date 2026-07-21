@@ -1,12 +1,8 @@
-using System.Diagnostics.CodeAnalysis;
+namespace dotNeat.Physics.Measurements.Demo;
 
-namespace dotNeat.Physics.Measurements;
-
-// ReSharper disable once UnusedType.Global
-class Program
+public static class UnitRegistryShow
 {
-    [SuppressMessage("ReSharper", "UnusedMember.Local")]
-    static void Main()
+    public static void DemoAliasChangeEvents()
     {
         var registry = UnitRegistry.Default;
 

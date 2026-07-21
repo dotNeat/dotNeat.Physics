@@ -6,18 +6,22 @@ namespace dotNeat.Physics.Measurements;
 /// Unit with thread-safe internal alias mutation.
 /// Symbols is exposed as an immutable ReadOnlyCollection snapshot that is atomically replaced on changes.
 /// </summary>
-public sealed class Unit 
+public sealed class Unit
     : IUnit
 {
+    private readonly List<string> _symbols;
+    private volatile ReadOnlyCollection<string> _symbolsSnapshot; // atomic snapshot reference
+    private readonly Lock _symbolsLock = new Lock();
+    
+    private readonly Func<double, double> _toBase;
+    private readonly Func<double, double> _fromBase;
+
+
     /// <summary>
     /// Gets the name of the unit. The name is a human-readable identifier that represents the unit
     /// and is typically used for display purposes or to distinguish between different units in the same dimension.
     /// </summary>
     public string Name { get; }
-    
-    private readonly List<string> _symbols;
-    private volatile ReadOnlyCollection<string> _symbolsSnapshot; // atomic snapshot reference
-    private readonly Lock _symbolsLock = new Lock();
 
     /// <summary>
     /// Gets the list of symbols associated with the unit. These symbols are used as shorthand or
@@ -54,9 +58,6 @@ public sealed class Unit
     /// or a combination thereof.
     /// </summary>
     public Dimension Dimension { get; }
-
-    private readonly Func<double, double> _toBase;
-    private readonly Func<double, double> _fromBase;
 
     /// <summary>
     /// Indicates whether the unit is linear. A linear unit has a direct proportionality to the base unit,
@@ -97,12 +98,12 @@ public sealed class Unit
         , bool isLinear = false
         , double factor = 1.0
         , double offset = 0.0
-        )
+    )
     {
         Name = name ?? throw new ArgumentNullException(nameof(name));
         if (symbols == null) throw new ArgumentNullException(nameof(symbols));
         var list = symbols.Where(s => !string.IsNullOrWhiteSpace(s)).Distinct().ToList();
-        if (list.Count == 0) 
+        if (list.Count == 0)
             throw new ArgumentException("At least one non-empty symbol must be provided.", nameof(symbols));
         _symbols = new List<string>(list);
         _symbolsSnapshot = _symbols.AsReadOnly();
@@ -133,7 +134,7 @@ public sealed class Unit
         , Dimension dimension
         , double factorToBase
         , double offsetToBase = 0.0
-        )
+    )
         => CreateLinear(name, new[] { symbol }, dimension, factorToBase, offsetToBase);
 
     /// <summary>
@@ -154,7 +155,7 @@ public sealed class Unit
         , Dimension dimension
         , double factorToBase
         , double offsetToBase = 0.0
-        )
+    )
     {
         Func<double, double> toBase = v => v * factorToBase + offsetToBase;
         Func<double, double> fromBase = b => (b - offsetToBase) / factorToBase;
@@ -162,7 +163,7 @@ public sealed class Unit
             name, symbols, dimension
             , toBase, fromBase
             , isLinear: true, factor: factorToBase, offset: offsetToBase
-            );
+        );
     }
 
     /// <summary>
@@ -183,7 +184,7 @@ public sealed class Unit
         , Dimension dimension
         , Func<double, double> toBase
         , Func<double, double> fromBase
-        )
+    )
         => CreateCustom(name, new[] { symbol }, dimension, toBase, fromBase);
 
     /// <summary>
@@ -201,8 +202,9 @@ public sealed class Unit
         , Dimension dimension
         , Func<double, double> toBase
         , Func<double, double> fromBase
-        )
-        => new Unit(name, symbols, dimension, toBase, fromBase, isLinear: false, factor: double.NaN, offset: double.NaN);
+    )
+        => new Unit(name, symbols, dimension, toBase, fromBase, isLinear: false, factor: double.NaN,
+            offset: double.NaN);
 
     /// <summary>
     /// Converts a specified value from the current unit to its equivalent value in the base unit.
@@ -247,6 +249,7 @@ public sealed class Unit
         {
             deltaSymbols = _symbols.Select(s => $"Δ{s}").ToArray();
         }
+
         var deltaName = $"Δ{this.Name}";
         return CreateLinear(deltaName, deltaSymbols, this.Dimension, this.FactorToBase);
     }
@@ -272,7 +275,8 @@ public sealed class Unit
         {
             if (!_symbols.Contains(alias)) return false;
             if (_symbols.Count == 1 && _symbols[0] == alias)
-                throw new InvalidOperationException("Cannot remove the last alias from a Unit. A unit must have at least one symbol.");
+                throw new InvalidOperationException(
+                    "Cannot remove the last alias from a Unit. A unit must have at least one symbol.");
             var removed = _symbols.Remove(alias);
             _symbolsSnapshot = _symbols.ToList().AsReadOnly();
             return removed;
@@ -281,11 +285,11 @@ public sealed class Unit
 
     internal void InternalSetPrimarySymbol(string primary)
     {
-        if (string.IsNullOrWhiteSpace(primary)) 
+        if (string.IsNullOrWhiteSpace(primary))
             throw new ArgumentNullException(nameof(primary));
         lock (_symbolsLock)
         {
-            if (!_symbols.Contains(primary)) 
+            if (!_symbols.Contains(primary))
                 throw new InvalidOperationException("Symbol must already be an alias of this unit.");
             if (_symbols[0] == primary) return;
             _symbols.Remove(primary);
@@ -307,7 +311,8 @@ public sealed class Unit
         if (ub.IsAffine) ub = ub.AsDeltaUnit();
 
         if (!ua.IsLinear || !ub.IsLinear)
-            throw new NotSupportedException("Both units must be linear to compose (no arbitrary conversion functions).");
+            throw new NotSupportedException(
+                "Both units must be linear to compose (no arbitrary conversion functions).");
 
         var composedDim = ua.Dimension.Multiply(ub.Dimension);
         var factor = ua.FactorToBase * ub.FactorToBase;
@@ -352,6 +357,7 @@ public sealed class Unit
     private static string SimplifySymbolsForCompose(IEnumerable<string> numerators, IEnumerable<string>? denominators)
     {
         var exps = new Dictionary<string, int>(StringComparer.Ordinal);
+
         void AddDelta(IEnumerable<string>? seq, int delta)
         {
             if (seq == null) return;
@@ -374,7 +380,8 @@ public sealed class Unit
             var e = kv.Value;
             if (e == 0) continue;
             var part = Math.Abs(e) == 1 ? sym : $"{sym}^{Math.Abs(e)}";
-            if (e > 0) numParts.Add(part); else denParts.Add(part);
+            if (e > 0) numParts.Add(part);
+            else denParts.Add(part);
         }
 
         string JoinParts(IEnumerable<string>? parts)

@@ -7,7 +7,12 @@ namespace dotNeat.Physics.Measurements;
 /// </summary>
 public interface IUnit
 {
+    /// <summary>
+    /// Represents the descriptive name of the unit.
+    /// The name is unique and serves as the primary identifier for the unit within the unit registry.
+    /// </summary>
     string Name { get; }
+    
     /// <summary>
     /// Primary symbol (first alias in Symbols).
     /// </summary>
@@ -19,6 +24,13 @@ public interface IUnit
     /// </summary>
     IReadOnlyList<string> Symbols { get; }
 
+    /// <summary>
+    /// Represents the physical dimension associated with a unit of measurement.
+    /// A Dimension is defined by a set of exponents corresponding to base physical quantities,
+    /// such as Length, Mass, Time, Temperature, Electric Current, Amount of Substance,
+    /// and Luminous Intensity. Dimensions determine the compatibility of units for operations
+    /// and conversions.
+    /// </summary>
     Dimension Dimension { get; }
 
     /// <summary>

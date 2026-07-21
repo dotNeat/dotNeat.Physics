@@ -5,16 +5,16 @@ namespace dotNeat.Physics.Measurements;
 /// </summary>
 public sealed class UnitRegistry
 {
-    private readonly Dictionary<string, IUnit> _bySymbol = new Dictionary<string, IUnit>(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, IUnit> _byName = new Dictionary<string, IUnit>(StringComparer.OrdinalIgnoreCase);
-
-    // cache for composed units
-    private readonly Dictionary<(IUnit left, IUnit right, char op), IUnit> _composedCache
-        = new Dictionary<(IUnit, IUnit, char), IUnit>();
+    private readonly Dictionary<string, IUnit> _bySymbol = new Dictionary<string, IUnit>(StringComparer.OrdinalIgnoreCase);
 
     // canonical symbol by unit
     private readonly Dictionary<IUnit, string> _canonicalSymbolByUnit = new Dictionary<IUnit, string>();
 
+    // cache for composed units
+    private readonly Dictionary<(IUnit left, IUnit right, char op), IUnit> _composedCache
+        = new Dictionary<(IUnit, IUnit, char), IUnit>();
+    
     private readonly Lock _lock = new Lock();
 
     public static UnitRegistry Default { get; } = new UnitRegistry();
