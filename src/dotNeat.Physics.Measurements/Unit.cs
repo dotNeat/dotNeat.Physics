@@ -318,7 +318,7 @@ public sealed class Unit
         var factor = ua.FactorToBase * ub.FactorToBase;
         var composedName = name ?? $"{ua.Name}*{ub.Name}";
 
-        var reg = UnitRegistry.Default;
+        var reg = UnitRegistry.Instance;
         var sA = reg.GetCanonicalSymbol(ua);
         var sB = reg.GetCanonicalSymbol(ub);
         var primarySymbol = SimplifySymbolsForCompose(new[] { sA, sB }, null);
@@ -345,7 +345,7 @@ public sealed class Unit
         var factor = ua.FactorToBase / ub.FactorToBase;
         var composedName = name ?? $"{ua.Name}/{ub.Name}";
 
-        var reg = UnitRegistry.Default;
+        var reg = UnitRegistry.Instance;
         var sA = reg.GetCanonicalSymbol(ua);
         var sB = reg.GetCanonicalSymbol(ub);
         var primarySymbol = SimplifySymbolsForCompose(new[] { sA }, new[] { sB });

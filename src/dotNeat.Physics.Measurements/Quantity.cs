@@ -6,7 +6,7 @@ namespace dotNeat.Physics.Measurements;
 /// - Addition/Subtraction: dimensions must match.
 /// - Multiplication/Division by scalar: preserves unit.
 /// - Multiplication/Division between quantities: produces a quantity with combined Dimension and (when possible)
-/// a composed Unit registered in UnitRegistry.Default.
+/// a composed Unit registered in UnitRegistry.Instance.
 /// </summary>
 public readonly struct Quantity 
     : IEquatable<Quantity>
@@ -190,7 +190,7 @@ public readonly struct Quantity
     {
         try
         {
-            var composedUnit = UnitRegistry.Default.ComposeAndRegisterMultiply(a.Unit, b.Unit);
+            var composedUnit = UnitRegistry.Instance.ComposeAndRegisterMultiply(a.Unit, b.Unit);
             return new Quantity(a.Value * b.Value, composedUnit);
         }
         catch (NotSupportedException ex)
@@ -218,7 +218,7 @@ public readonly struct Quantity
     {
         try
         {
-            var composedUnit = UnitRegistry.Default.ComposeAndRegisterDivide(a.Unit, b.Unit);
+            var composedUnit = UnitRegistry.Instance.ComposeAndRegisterDivide(a.Unit, b.Unit);
             return new Quantity(a.Value / b.Value, composedUnit);
         }
         catch (NotSupportedException ex)

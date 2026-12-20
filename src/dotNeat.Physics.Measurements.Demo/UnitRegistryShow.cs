@@ -4,7 +4,7 @@ public static class UnitRegistryShow
 {
     public static void DemoAliasChangeEvents()
     {
-        var registry = UnitRegistry.Default;
+        var registry = UnitRegistry.Instance;
 
         registry.AliasAdded += (_, e) =>
             Console.WriteLine($"AliasAdded: '{e.Alias}' for unit '{e.Unit.Name}' - current aliases: {string.Join(", ", e.Aliases)}");

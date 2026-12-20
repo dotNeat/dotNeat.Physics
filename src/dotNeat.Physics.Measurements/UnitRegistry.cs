@@ -26,7 +26,7 @@ public sealed class UnitRegistry
     
     private readonly Lock _lock = new Lock();
 
-    public static UnitRegistry Default { get; } = new UnitRegistry();
+    public static UnitRegistry Instance { get; } = new UnitRegistry();
 
     // Events
     /// <summary>
