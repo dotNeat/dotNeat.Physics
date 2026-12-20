@@ -1,15 +1,24 @@
 namespace dotNeat.Physics.Measurements;
 
 /// <summary>
-/// Unit registry with thread-safe alias operations and events that include the full alias list.
+/// Represents a thread-safe registry for managing units and their associated aliases.
+/// Provides methods to register units, define aliases, compose units, and perform unit lookups by key, name, or symbol.
 /// </summary>
+/// <typeparam name="TUnitKey">
+/// The enumeration type serving as a unique identifier for units stored in the registry.
+/// </typeparam>
 public sealed class UnitRegistry
 {
-    private readonly Dictionary<string, IUnit> _byName = new Dictionary<string, IUnit>(StringComparer.OrdinalIgnoreCase);
-    private readonly Dictionary<string, IUnit> _bySymbol = new Dictionary<string, IUnit>(StringComparer.OrdinalIgnoreCase);
+    //private readonly Dictionary<Enum, IUnit> _byKey = 
+        //new Dictionary<Enum, IUnit>(Enum.GetValues<TUnitKey>().Length);
+    private readonly Dictionary<string, IUnit> _byName = 
+        new Dictionary<string, IUnit>(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, IUnit> _bySymbol = 
+        new Dictionary<string, IUnit>(StringComparer.OrdinalIgnoreCase);
 
     // canonical symbol by unit
-    private readonly Dictionary<IUnit, string> _canonicalSymbolByUnit = new Dictionary<IUnit, string>();
+    private readonly Dictionary<IUnit, string> _canonicalSymbolByUnit = 
+        new Dictionary<IUnit, string>();    
 
     // cache for composed units
     private readonly Dictionary<(IUnit left, IUnit right, char op), IUnit> _composedCache
@@ -64,16 +73,26 @@ public sealed class UnitRegistry
 
     /// <summary>
     /// Registers a unit in the unit registry. This operation ensures the unit's
-    /// name and symbols are unique within the registry, and associates the unit
+    /// name and symbols are unique within the registry and associates the unit
     /// with its canonical symbol. For affine units, their delta unit is also
     /// registered automatically. Alias addition events are triggered as needed.
     /// </summary>
-    /// <param name="unit">The unit to be registered. Must not be null.</param>
-    /// <exception cref="ArgumentNullException">Thrown when the provided unit is null.</exception>
+    /// <param name="unitKey">
+    /// The key associated with the unit being registered. Serves as the identifier for the unit.
+    /// </param>
+    /// <param name="unit">
+    /// The unit to be registered. Must not be null.
+    /// </param>
+    /// <exception cref="ArgumentNullException">
+    /// Thrown when the provided unit is null.
+    /// </exception>
     /// <exception cref="InvalidOperationException">
     /// Thrown when a different unit is already registered with the same name.
     /// </exception>
     public void Register(IUnit unit)
+
+    // public void Register<TUnitKey>(TUnitKey unitKey, IUnit unit)
+    //     where TUnitKey : struct, Enum
     {
         if (unit == null) throw new ArgumentNullException(nameof(unit));
 
@@ -82,8 +101,14 @@ public sealed class UnitRegistry
         lock (_lock)
         {
             // Name registration (avoid conflicts)
+            // if (_byKey.TryGetValue(unitKey, out var existingByKey) && !ReferenceEquals(existingByKey, unit))
+            //     throw new InvalidOperationException($"A different unit is already registered with key '{unitKey}'.");
+
             if (_byName.TryGetValue(unit.Name, out var existingByName) && !ReferenceEquals(existingByName, unit))
                 throw new InvalidOperationException($"A different unit is already registered with name '{unit.Name}'.");
+
+            // if (!_byKey.ContainsKey(unitKey))
+            //     _byKey[unitKey] = unit;
 
             if (!_byName.ContainsKey(unit.Name))
                 _byName[unit.Name] = unit;
@@ -141,6 +166,26 @@ public sealed class UnitRegistry
     }
 
     /// <summary>
+    /// Attempts to retrieve a unit registered in the registry by its key.
+    /// </summary>
+    /// <param name="unitKey">
+    /// The key used to uniquely identify the unit in the registry.
+    /// Must be a value of the enumeration type defined for the registry.
+    /// </param>
+    /// <param name="unit">
+    /// When this method returns, contains the unit associated with the specified key if found;
+    /// otherwise, it will be null. This parameter is passed uninitialized.
+    /// </param>
+    /// <returns>
+    /// True if a unit corresponding to the specified key was found; otherwise, false.
+    /// </returns>
+    // public bool TryGetByKey<TUnitKey>(TUnitKey unitKey, out IUnit? unit)
+    //     where TUnitKey : struct, Enum
+    // {
+    //     lock (_lock) return _byKey.TryGetValue(unitKey, out unit);
+    // }
+
+    /// <summary>
     /// Attempts to retrieve a registered unit by its symbol.
     /// </summary>
     /// <param name="symbol">The symbol associated with the unit to retrieve. Case-insensitive. Can be null.</param>
@@ -186,6 +231,7 @@ public sealed class UnitRegistry
     public IEnumerable<IUnit> AllUnits()
     {
         lock (_lock) return _bySymbol.Values.Distinct().ToList();
+        //lock (_lock) return _byKey.Values.ToList();
     }
 
     /// <summary>
@@ -340,10 +386,18 @@ public sealed class UnitRegistry
     /// </summary>
     /// <param name="a">The first unit to be multiplied.</param>
     /// <param name="b">The second unit to be multiplied.</param>
+    /// <param name="unitKey">The key used to register the composed unit in the registry.</param>
     /// <param name="name">An optional name for the composed unit. If not provided, a default name is generated.</param>
     /// <param name="symbol">An optional symbol for the composed unit. If not provided, a default symbol is generated.</param>
     /// <returns>The composed unit representing the product of the two input units.</returns>
-    public IUnit ComposeAndRegisterMultiply(IUnit a, IUnit b, string? name = null, string? symbol = null)
+    public IUnit ComposeAndRegisterMultiply(
+        IUnit a, 
+        IUnit b, 
+        //TUnitKey unitKey, 
+        string? name = null,
+        string? symbol = null
+        )
+        //where TUnitKey : struct, Enum
     {
         var key = (a, b, '*');
         lock (_lock)
@@ -369,10 +423,18 @@ public sealed class UnitRegistry
     /// </summary>
     /// <param name="a">The unit to be used as the dividend in the composition.</param>
     /// <param name="b">The unit to be used as the divisor in the composition.</param>
+    /// <param name="unitKey">The key used to uniquely identify the composed unit.</param>
     /// <param name="name">The optional name to assign to the composed unit.</param>
     /// <param name="symbol">The optional symbol to assign to the composed unit.</param>
     /// <returns>The unit resulting from dividing the input units.</returns>
-    public IUnit ComposeAndRegisterDivide(IUnit a, IUnit b, string? name = null, string? symbol = null)
+    public IUnit ComposeAndRegisterDivide(
+        IUnit a, 
+        IUnit b, 
+        //TUnitKey unitKey, 
+        string? name = null,
+        string? symbol = null
+        )
+        //where TUnitKey : struct, Enum
     {
         var key = (a, b, '/');
         lock (_lock)
@@ -392,14 +454,21 @@ public sealed class UnitRegistry
     }
 
     /// <summary>
-    /// Ensures that a delta unit corresponding to the given unit is registered in the unit registry.
-    /// If the unit is affine and no delta unit with matching dimension exists, a new delta unit is created,
-    /// registered, and returned. If the unit is not affine or a matching delta unit already exists,
+    /// Ensures that a delta unit corresponding to a specified unit is registered in the unit registry.
+    /// If the provided unit is affine and no corresponding delta unit exists, a new delta unit is created,
+    /// registered in the registry, and returned. If the unit is not affine or a matching delta unit already exists,
     /// the existing unit or delta unit is returned.
     /// </summary>
-    /// <param name="unit">The unit for which to ensure a corresponding delta unit is registered. Cannot be null.</param>
-    /// <returns>The delta unit corresponding to the provided unit, or the unit itself if no delta is applicable.</returns>
-    public IUnit EnsureDeltaRegistered(IUnit unit)
+    /// <param name="deltaUnitKey">The unique key used to register the delta unit in the unit registry.</param>
+    /// <param name="unit">The unit for which to ensure a corresponding delta unit is registered. Must not be null.</param>
+    /// <returns>
+    /// The delta unit corresponding to the provided unit, or the same unit if no delta unit is applicable.
+    /// </returns>
+    public IUnit EnsureDeltaRegistered(
+        //TUnitKey deltaUnitKey, 
+        IUnit unit
+        )
+        //where TUnitKey : struct, Enum
     {
         if (unit == null) throw new ArgumentNullException(nameof(unit));
         if (!(unit is Unit u)) return unit;
@@ -464,8 +533,9 @@ public sealed class UnitRegistry
             }
         }
 
-        delta = EnsureDeltaRegistered(unit);
-        return true;
+        // delta = EnsureDeltaRegistered(unit);
+        // return true;
+        return false;
     }
 
     /// <summary>
