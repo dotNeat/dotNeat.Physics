@@ -15,11 +15,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="33dc3b0e-16dd-483e-bc89-aba8a46f254b" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/dotNeat.Physics.Measurements/Abstractions/ISQ/BaseDimension.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.dotNeat.Physics/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.dotNeat.Physics/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/SdkCommon.csproj" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/UnitTest.Physics.Measurements/UnitTest.Physics.Measurements.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/UnitTest.Physics.Measurements/UnitTest.Physics.Measurements.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dotNeat.Physics.Measurements/dotNeat.Physics.Measurements.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/dotNeat.Physics.Measurements/dotNeat.Physics.Measurements.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dotNeat.Physics.sln" beforeDir="false" afterPath="$PROJECT_DIR$/dotNeat.Physics.sln" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/UnitTest.Physics.Measurements/Abstractions/ISQ/DimensionFixture.cs" beforeDir="false" afterPath="$PROJECT_DIR$/UnitTest.Physics.Measurements/Abstractions/ISQ/DimensionFixture.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dotNeat.Physics.Measurements/Abstractions/ISQ/Dimension.cs" beforeDir="false" afterPath="$PROJECT_DIR$/dotNeat.Physics.Measurements/Abstractions/ISQ/Dimension.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dotNeat.Physics.Measurements/Abstractions/ISQ/IDimension.cs" beforeDir="false" afterPath="$PROJECT_DIR$/dotNeat.Physics.Measurements/Abstractions/ISQ/IDimension.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -38,79 +38,75 @@
   </component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/DecompilerCache/decompiler/81940b5ed148469fb22c3e10d55cae05d2950/02/65ebc03f/EventArgs.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Tests.Physics.Measurements/Abstractions/ISQ/QuantityIdCategoriesTest.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Tests.Physics.Measurements/DimensionTest.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Tests.Physics.Measurements/QuantityTest.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Tests.Physics.Measurements/UnitRegistryTest.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Tests.Physics.Measurements/UnitTest.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/dotNeat.Physics.Measurements.Demo/Program.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/dotNeat.Physics.Measurements/Abstractions/ISQ/Dimension.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/dotNeat.Physics.Measurements/Abstractions/ISQ/QuantityID.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/dotNeat.Physics.Measurements/Abstractions/ISQ/QuantityIDCategories.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file:///usr/local/share/dotnet/sdk/10.0.301/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.Sdk.FrameworkReferenceResolution.targets" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock:///Users/andrey/dev/GitHub/dotNeat/dotNeat.Physics/src/UnitTest.Physics.Measurements/Abstractions/ISQ/DimensionFixture.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/andrey/dev/GitHub/dotNeat/dotNeat.Physics/src/dotNeat.Physics.Measurements/Abstractions/ISQ/BaseDimension.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/andrey/dev/GitHub/dotNeat/dotNeat.Physics/src/dotNeat.Physics.Measurements/Abstractions/ISQ/Dimension.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="McpProjectServerCommands">
     <commands />
     <urls />
   </component>
+  <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0001238497955325" />
-      <entry key="MS500" value="1.2030374162065882" />
-      <entry key="S2" value="2.1403516440916173" />
-      <entry key="S5" value="3.0285262230188152" />
-      <entry key="S10" value="3.9149209696089753" />
-      <entry key="S30" value="6.175499818653345" />
-      <entry key="S60" value="8.10419688590311" />
-      <entry key="M2" value="10.059770448662054" />
-      <entry key="M5" value="15.289368828581065" />
-      <entry key="M10" value="25.750391794281047" />
-      <entry key="M15" value="36.166434768834286" />
-      <entry key="M30" value="58.434483973409506" />
-      <entry key="H1" value="78.78124463168965" />
-      <entry key="H2" value="94.88974348610458" />
-      <entry key="H4" value="113.03507446907871" />
-      <entry key="D1" value="175.0566806983641" />
-      <entry key="W1" value="674.378205193903" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000000079873328" />
+      <entry key="S5" value="1.0008836519090085" />
+      <entry key="S10" value="1.0468296036617446" />
+      <entry key="S30" value="1.7269461464732605" />
+      <entry key="S60" value="2.551166556747667" />
+      <entry key="M2" value="4.335418701830934" />
+      <entry key="M5" value="10.277052511205891" />
+      <entry key="M10" value="16.75646698673574" />
+      <entry key="M15" value="22.316851475304865" />
+      <entry key="M30" value="40.818697647920466" />
+      <entry key="H1" value="72.70964766915478" />
+      <entry key="H2" value="107.98144997812152" />
+      <entry key="H4" value="141.79712241463855" />
+      <entry key="D1" value="223.87040818695797" />
+      <entry key="W1" value="726.7119284899068" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="4.199329538966349E-116" />
-      <entry key="S5" value="7.067600336810402E-47" />
-      <entry key="S10" value="8.406950155873153E-24" />
-      <entry key="S30" value="2.0696991355189102E-8" />
-      <entry key="S60" value="1.616611832774432E-4" />
-      <entry key="M2" value="0.016307758352689446" />
-      <entry key="M5" value="0.28392166822280906" />
-      <entry key="M10" value="0.7497941231816937" />
-      <entry key="M15" value="1.0386869344047922" />
-      <entry key="M30" value="1.4405026505830127" />
-      <entry key="H1" value="1.6995478686007837" />
-      <entry key="H2" value="1.9273633988328713" />
-      <entry key="H4" value="2.4243618126781707" />
-      <entry key="D1" value="8.313439078036488" />
-      <entry key="W1" value="80.35893850027867" />
+      <entry key="MS100" value="4.7221481075241705E-119" />
+      <entry key="MS500" value="2.1618617663567313E-24" />
+      <entry key="S2" value="1.2126050959967534E-6" />
+      <entry key="S5" value="0.004365717570960077" />
+      <entry key="S10" value="0.0743451798660847" />
+      <entry key="S30" value="0.825134660649074" />
+      <entry key="S60" value="2.1332988925152336" />
+      <entry key="M2" value="4.641812715962908" />
+      <entry key="M5" value="11.94838967111047" />
+      <entry key="M10" value="19.439531903262452" />
+      <entry key="M15" value="23.79629724503652" />
+      <entry key="M30" value="31.014818474786114" />
+      <entry key="H1" value="37.33585586820634" />
+      <entry key="H2" value="41.96200746541022" />
+      <entry key="H4" value="45.130533151209654" />
+      <entry key="D1" value="53.51677233154809" />
+      <entry key="W1" value="125.86513300453055" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9527551670900463" />
-      <entry key="MS500" value="1.1911409714984706" />
-      <entry key="S2" value="2.1347710078994124" />
-      <entry key="S5" value="3.0253005185339865" />
-      <entry key="S10" value="3.912796153892662" />
-      <entry key="S30" value="6.1742773449896236" />
-      <entry key="S60" value="8.103476150651264" />
-      <entry key="M2" value="10.074995047921417" />
-      <entry key="M5" value="15.569914750396112" />
-      <entry key="M10" value="26.49602340908294" />
-      <entry key="M15" value="37.20131167231658" />
-      <entry key="M30" value="59.872343461345906" />
-      <entry key="H1" value="80.47922443320627" />
-      <entry key="H2" value="96.81620212234898" />
-      <entry key="H4" value="115.45884069810445" />
-      <entry key="D1" value="183.36971773807588" />
-      <entry key="W1" value="754.7365951120527" />
+      <entry key="MS100" value="1.0553432999363583E-4" />
+      <entry key="MS500" value="0.1602059905200241" />
+      <entry key="S2" value="0.632659447764561" />
+      <entry key="S5" value="0.8363386998337872" />
+      <entry key="S10" value="1.016166978477368" />
+      <entry key="S30" value="2.452334576084709" />
+      <entry key="S60" value="4.592911852054959" />
+      <entry key="M2" value="8.89782948704028" />
+      <entry key="M5" value="22.147975575093135" />
+      <entry key="M10" value="36.13012507014395" />
+      <entry key="M15" value="46.05686364912682" />
+      <entry key="M30" value="71.79281914194159" />
+      <entry key="H1" value="110.01872659794157" />
+      <entry key="H2" value="149.92755411434084" />
+      <entry key="H4" value="186.91881443405728" />
+      <entry key="D1" value="277.3852868710094" />
+      <entry key="W1" value="852.5762976673147" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -122,6 +118,9 @@
   &quot;fromUser&quot;: false
 }</component>
   <component name="ProjectId" id="3FeC4nvDWdDQuWDzlfazgVgrtwc" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -151,16 +150,11 @@
     "rider.solution.caches.last.open.build": "RD-263.9005.99",
     "rider.solution.caches.last.open.time": "1798009506524",
     "rider.unittesting.toolwindow.stripe.button.shown": "true",
-    "settings.editor.selected.configurable": "RiderMsTestUnitTestingPageId",
+    "settings.editor.selected.configurable": "preferences.sourceCode.C#",
     "to.speed.mode.migration.done": "true",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="QodanaReportsService">
-    <option name="descriptions">
-      <ReportDescription localRun="true" path="/private/var/folders/kr/tddj5dyn7zq09nz82qy28w800000gq/T/qodana_output/qodana.sarif.json" reportGuid="bb489821-b076-4c2f-b03d-4d4ed48883b9" reportId="dotNeat.Physics/qodana/2026-12-22" />
-    </option>
-  </component>
   <component name="RunManager" selected=".NET Project.dotNeat.Physics.Measurements.Demo">
     <configuration name="dotNeat.Physics.Measurements.Demo" type="DotNetProject" factoryName=".NET Project">
       <option name="EXE_PATH" value="" />
@@ -263,6 +257,7 @@
       <select />
     </coverage-tree-state>
   </component>
+  <component name="UnityCheckinConfiguration" checkUnsavedScenes="true" />
   <component name="UnityProjectConfiguration" hasMinimizedUI="false" />
   <component name="Vcs.Log.Tabs.Properties">
     <option name="TAB_STATES">

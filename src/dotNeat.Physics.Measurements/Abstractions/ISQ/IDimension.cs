@@ -34,22 +34,7 @@ public interface IDimension
     /// </summary>
     /// <param name="baseDimension">The base dimension whose exponent is to be retrieved. For example, Length or Time.</param>
     /// <returns>The integer value representing the exponent of the specified base dimension.</returns>
-    int GetExponent(Dimension.BaseDimension baseDimension);
-
-    /// <summary>
-    /// Gets the exponent value of a specific base dimension by its index.
-    /// Base dimensions include Length, Mass, Time, Temperature, Electric Current,
-    /// Amount of Substance, and Luminous Intensity. The dimensions follow the SI convention.
-    /// </summary>
-    /// <param name="index">The zero-based index corresponding to the base dimension.</param>
-    /// <returns>
-    /// The integer exponent representing the contribution of the specified base
-    /// dimension to the overall dimensionality of the physical quantity.
-    /// </returns>
-    /// <exception cref="IndexOutOfRangeException">
-    /// Thrown when the <paramref name="index"/> is outside the range of valid base dimensions.
-    /// </exception>
-    int Get(int index);
+    int GetExponent(BaseDimension baseDimension);
 
     /// <summary>
     /// Computes the product of this dimension and another dimension, resulting in a new

@@ -61,16 +61,11 @@ public sealed class DimensionFixture
 
         public bool IsDimensionless => _inner.IsDimensionless;
 
-        public int GetExponent(Dimension.BaseDimension baseDimension)
+        public int GetExponent(BaseDimension baseDimension)
         {
             return _inner.GetExponent(baseDimension);
         }
-
-        public int Get(int index)
-        {
-            return _inner.Get(index);
-        }
-
+        
         public Dimension Multiply(Dimension other)
         {
             return _inner.Multiply(other);
@@ -102,17 +97,38 @@ public sealed class DimensionFixture
         var dimension = new Dimension(exponents);
 
         // Assert
-        Assert.AreEqual(7, dimension.Rank);
-        Assert.AreEqual(1, dimension.Get(0));
-        Assert.AreEqual(-1, dimension.Get(2));
-        Assert.AreEqual(1, dimension.Get(5));
+        Assert.AreEqual(exponents.Length, dimension.Rank);
+        foreach (BaseDimension baseDimension in Enum.GetValues(typeof(BaseDimension)))
+        {
+            Assert.AreEqual(exponents[(int)baseDimension], dimension.GetExponent(baseDimension));
+        }
+    }
+
+    [TestMethod]
+    public void Constructor_BaseDimensionExponents_ShouldCreateIndependentDimension()
+    {
+        // Arrange
+        var baseDimensionExponents = new Dictionary<BaseDimension, int>
+        {
+            [BaseDimension.Length] = 2,
+            [BaseDimension.Time] = -1
+        };
+
+        // Act
+        var dimension = new Dimension(baseDimensionExponents);
+        baseDimensionExponents[BaseDimension.Length] = 3;
+
+        // Assert
+        Assert.AreEqual(2, dimension.GetExponent(BaseDimension.Length));
+        Assert.AreEqual(0, dimension.GetExponent(BaseDimension.Mass));
+        Assert.AreEqual(-1, dimension.GetExponent(BaseDimension.Time));
     }
 
     [TestMethod]
     public void Constructor_NullExponents_ShouldThrowArgumentNullException()
     {
         // Act
-        Assert.Throws<ArgumentNullException>(() => new Dimension(null!));
+        Assert.Throws<ArgumentNullException>(() => new Dimension((int[])null!));
     }
 
     [TestMethod]
@@ -133,20 +149,12 @@ public sealed class DimensionFixture
         var dimension = new Dimension(exponents);
 
         // Act and Assert
-        for (var i = 0; i < exponents.Length; i++) Assert.AreEqual(exponents[i], dimension.Get(i));
+        foreach (BaseDimension baseDimension in Enum.GetValues(typeof(BaseDimension)))
+        {
+            Assert.AreEqual(exponents[(int)baseDimension], dimension.GetExponent(baseDimension));
+        }
     }
-
-    [TestMethod]
-    public void Get_InvalidIndex_ShouldThrowIndexOutOfRangeException()
-    {
-        // Arrange
-        var exponents = new[] { 1, 2, 3, 4, 5, 6, 7 };
-        var dimension = new Dimension(exponents);
-
-        // Act
-        Assert.Throws<IndexOutOfRangeException>(() => dimension.Get(-1));
-    }
-
+    
     [TestMethod]
     public void Zero_ShouldRepresentDimensionlessQuantity()
     {
@@ -155,7 +163,10 @@ public sealed class DimensionFixture
 
         // Assert
         Assert.IsTrue(zero.IsDimensionless);
-        for (var i = 0; i < zero.Rank; i++) Assert.AreEqual(0, zero.Get(i));
+        foreach (BaseDimension baseDimension in Enum.GetValues(typeof(BaseDimension)))
+        {
+            Assert.AreEqual(0, zero.GetExponent(baseDimension));
+        }
     }
 
     [TestMethod]
@@ -169,10 +180,10 @@ public sealed class DimensionFixture
         var result = dim1.Multiply(dim2);
 
         // Assert
-        Assert.AreEqual(1, result.Get(0));
-        Assert.AreEqual(2, result.Get(1));
-        Assert.AreEqual(1, result.Get(2));
-        Assert.AreEqual(1, result.Get(3));
+        Assert.AreEqual(1, result.GetExponent(BaseDimension.Length));
+        Assert.AreEqual(2, result.GetExponent(BaseDimension.Mass));
+        Assert.AreEqual(1, result.GetExponent(BaseDimension.Time));
+        Assert.AreEqual(1, result.GetExponent(BaseDimension.Temperature));
     }
 
     [TestMethod]
@@ -186,10 +197,10 @@ public sealed class DimensionFixture
         var result = dim1.Divide(dim2);
 
         // Assert
-        Assert.AreEqual(1, result.Get(0));
-        Assert.AreEqual(1, result.Get(1));
-        Assert.AreEqual(0, result.Get(2));
-        Assert.AreEqual(-1, result.Get(3));
+        Assert.AreEqual(1, result.GetExponent(BaseDimension.Length));
+        Assert.AreEqual(1, result.GetExponent(BaseDimension.Mass));
+        Assert.AreEqual(0, result.GetExponent(BaseDimension.Time));
+        Assert.AreEqual(-1, result.GetExponent(BaseDimension.Temperature));
     }
 
     [TestMethod]
@@ -202,9 +213,9 @@ public sealed class DimensionFixture
         var result = dimension.Pow(2);
 
         // Assert
-        Assert.AreEqual(2, result.Get(0));
-        Assert.AreEqual(-4, result.Get(1));
-        Assert.AreEqual(6, result.Get(2));
+        Assert.AreEqual(2, result. GetExponent(BaseDimension.Length));
+        Assert.AreEqual(-4, result.GetExponent(BaseDimension.Mass));
+        Assert.AreEqual(6, result. GetExponent(BaseDimension.Time));
     }
 
     [TestMethod]

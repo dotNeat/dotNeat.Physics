@@ -1,3 +1,5 @@
+using System.Diagnostics;
+
 namespace dotNeat.Physics.Measurements.Abstractions.ISQ;
 
 using System;
@@ -15,18 +17,7 @@ public sealed class Dimension
     : IDimension
         , IEquatable<Dimension>
 {
-    public enum BaseDimension
-    {
-        Length = 0,
-        Mass,
-        Time,
-        Temperature,
-        ElectricCurrent,
-        AmountOfSubstance,
-        LuminousIntensity,
-    }
-    
-    private static readonly string[] BaseNames =
+    private static readonly string[] BaseDimensionSymbols =
     [
         "L", // Length
         "M", // Mass
@@ -45,6 +36,24 @@ public sealed class Dimension
     /// </summary>
     public int Rank => _exponents.Length;
 
+    public Dimension(IDictionary<BaseDimension, int> baseDimensionsExponents)
+    {
+        Debug.Assert(baseDimensionsExponents != null, nameof(baseDimensionsExponents) + " != null");
+
+        int[] exponents = new int[Enum.GetValues(typeof(BaseDimension)).Length];
+        foreach (var baseDimension in Enum.GetValues(typeof(BaseDimension)))
+        {
+            if (!baseDimensionsExponents.TryGetValue((BaseDimension)baseDimension, out var exponent))
+            {
+                exponent = 0;
+            }
+
+            exponents[(int)baseDimension] = exponent;
+        }
+
+        _exponents = exponents;
+    }
+    
     /// <summary>
     /// Represents the dimensionality of a physical quantity using an integer-exponent vector of base dimensions
     /// following the SI convention. Base dimensions include Length, Mass, Time, Temperature, Electric Current,
@@ -54,9 +63,9 @@ public sealed class Dimension
     public Dimension(params int[] exponents)
     {
         if (exponents == null) throw new ArgumentNullException(nameof(exponents));
-        if (exponents.Length != BaseNames.Length)
+        if (exponents.Length != BaseDimensionSymbols.Length)
             throw new ArgumentException(
-                $"Expected { BaseNames.Length } exponents (one per base dimension)."
+                $"Expected { BaseDimensionSymbols.Length } exponents (one per base dimension)."
                 , nameof(exponents)
                 );
         _exponents = (int[])exponents.Clone();
@@ -69,7 +78,7 @@ public sealed class Dimension
     /// <returns>A string representing the symbol for the specified base dimension.</returns>
     public static string GetSymbol(BaseDimension baseDimension)
     {
-        return BaseNames[(int)baseDimension];
+        return BaseDimensionSymbols[(int)baseDimension];
     }
 
     /// <summary>
@@ -81,28 +90,13 @@ public sealed class Dimension
     {
         return _exponents[(int)baseDimension];
     }
-
-    /// <summary>
-    /// Gets the exponent value of a specific base dimension by its index.
-    /// Base dimensions include Length, Mass, Time, Temperature, Electric Current,
-    /// Amount of Substance, and Luminous Intensity. The dimensions follow the SI convention.
-    /// </summary>
-    /// <param name="index">The zero-based index corresponding to the base dimension.</param>
-    /// <returns>
-    /// The integer exponent representing the contribution of the specified base
-    /// dimension to the overall dimensionality of the physical quantity.
-    /// </returns>
-    /// <exception cref="IndexOutOfRangeException">
-    /// Thrown when the <paramref name="index"/> is outside the range of valid base dimensions.
-    /// </exception>
-    public int Get(int index) => _exponents[index];
-
+    
     /// <summary>
     /// Gets a <see cref="Dimension"/> instance that represents a dimensionless quantity.
     /// This is the default state where all base dimension exponents are set to zero,
     /// indicating the absence of any physical dimensionality (e.g., a pure number or scalar).
     /// </summary>
-    public static Dimension Zero => new Dimension(new int[BaseNames.Length]);
+    public static Dimension Zero => new Dimension(new int[BaseDimensionSymbols.Length]);
 
     #region Predefined base dimensions 
 
@@ -160,7 +154,7 @@ public sealed class Dimension
 
     private static Dimension FromIndex(int idx, int power)
     {
-        var arr = new int[BaseNames.Length];
+        var arr = new int[BaseDimensionSymbols.Length];
         arr[idx] = power;
         return new Dimension(arr);
     }
@@ -240,7 +234,7 @@ public sealed class Dimension
         {
             int e = _exponents[i];
             if (e == 0) continue;
-            parts.Add(e == 1 ? BaseNames[i] : $"{BaseNames[i]}^{e}");
+            parts.Add(e == 1 ? BaseDimensionSymbols[i] : $"{BaseDimensionSymbols[i]}^{e}");
         }
         return parts.Count == 0 ? "1" : string.Join("·", parts);
     }
