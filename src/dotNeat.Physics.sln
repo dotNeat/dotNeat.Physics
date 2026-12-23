@@ -9,7 +9,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SolutionCommon", "SolutionCommon", "{DA31320D-0436-440E-81EC-31693CEA4FF9}"
 	ProjectSection(SolutionItems) = preProject
 		dotNeat-logo.png = dotNeat-logo.png
-		SdkCommon.csproj = SdkCommon.csproj
+		SdkCommon.props = SdkCommon.props
 	EndProjectSection
 EndProject
 Global

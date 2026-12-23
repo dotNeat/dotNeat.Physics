@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <Import Project="..\SdkCommon.csproj" />
+  <Import Project="..\SdkCommon.props" />
 
   <PropertyGroup>
     <AssemblyName>dotNeat.Physics.Measurements</AssemblyName>
